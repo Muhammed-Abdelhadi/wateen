@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../features/splash/Presentation/views/splash_view.dart';
@@ -8,7 +9,13 @@ class WateenApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'Wateen', home: Home());
+    return MaterialApp(
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
+      title: 'Wateen',
+      home: Home(),
+    );
   }
 }
 
@@ -17,8 +24,6 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SplashView(),
-    );
+    return Scaffold(body: SplashView());
   }
 }
