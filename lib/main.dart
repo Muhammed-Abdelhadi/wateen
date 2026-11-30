@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:wateen/features/splash/Presentations/views/splash_view.dart';
+
+import 'features/splash/Presentation/views/splash_view.dart';
 
 void main() {
   runApp(const MyApp());

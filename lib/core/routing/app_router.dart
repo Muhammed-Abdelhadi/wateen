@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wateen/core/routing/app_routes.dart';
-import 'package:wateen/features/splash/Presentations/views/splash_view.dart';
+import '../../features/splash/Presentation/views/splash_view.dart';
 
 abstract class AppRouter {
   static Route generateRoute(RouteSettings settings) {
