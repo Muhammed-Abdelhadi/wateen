@@ -7,6 +7,8 @@ abstract class AppRouter {
     switch (settings.name) {
       case AppRoutes.splashView:
         return MaterialPageRoute(builder: (context) => SplashView());
+      case AppRoutes.splashView:
+        return MaterialPageRoute(builder: (context) => SplashView());
       default:
         return MaterialPageRoute(
           builder: (context) => Scaffold(
