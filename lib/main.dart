@@ -1,28 +1,7 @@
 import 'package:flutter/material.dart';
-
-import 'features/splash/Presentation/views/splash_view.dart';
-
+import 'package:wateen/app/wateen_app.dart';
 void main() {
-  runApp(const MyApp());
+  runApp(const WateenApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
 
-  // This widget is the root of your application.
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(title: 'Wateen', home: Home());
-  }
-}
-
-class Home extends StatelessWidget {
-  const Home({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SplashView(),
-    );
-  }
-}
