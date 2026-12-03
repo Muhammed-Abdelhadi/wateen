@@ -7,9 +7,11 @@ void main() async {
   await EasyLocalization.ensureInitialized();
   runApp(
     EasyLocalization(
-      supportedLocales: [Locale('ar')],
+      supportedLocales: const [
+        Locale('ar'),
+      ],
       path: 'assets/translations',
-      fallbackLocale: Locale('ar'),
+      fallbackLocale: const Locale('ar'),
       startLocale: const Locale('ar'),
       child: const WateenApp(),
     ),

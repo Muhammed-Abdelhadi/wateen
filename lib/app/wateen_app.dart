@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:wateen/core/utils/app_constants.dart';
 
 import '../features/splash/Presentation/views/splash_view.dart';
 
@@ -13,7 +14,7 @@ class WateenApp extends StatelessWidget {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
-      title: 'Wateen',
+      title: AppConstants.appName,
       home: Home(),
     );
   }
