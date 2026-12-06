@@ -41,12 +41,6 @@ class _OnBoardingItemWidgetState extends State<OnBoardingItemWidget> {
     ),
   ];
 
-  @override
-  void dispose() {
-    widget.pageController.dispose();
-    super.dispose();
-  }
-
   void nextPage() {
     if (currentPage < pages.length - 1) {
       widget.pageController.nextPage(
@@ -58,6 +52,14 @@ class _OnBoardingItemWidgetState extends State<OnBoardingItemWidget> {
     }
   }
 
+  void skipToLastPage() {
+    widget.pageController.animateToPage(
+      pages.length - 1,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final page = pages[currentPage];
@@ -66,6 +68,7 @@ class _OnBoardingItemWidgetState extends State<OnBoardingItemWidget> {
       children: [
         Expanded(
           child: PageView.builder(
+            // physics: const NeverScrollableScrollPhysics(),
             controller: widget.pageController,
             itemCount: pages.length,
             onPageChanged: (index) {
@@ -76,7 +79,9 @@ class _OnBoardingItemWidgetState extends State<OnBoardingItemWidget> {
             itemBuilder: (context, index) {
               return Column(
                 children: [
-                  OnBoardingSkipHeaderWidget(),
+                  OnBoardingSkipHeaderWidget(
+                    onTap: skipToLastPage,
+                  ),
                   const SizedBox(height: 56),
                   Expanded(
                     child: SvgPicture.asset(
@@ -110,6 +115,7 @@ class _OnBoardingItemWidgetState extends State<OnBoardingItemWidget> {
             ],
           ),
         ),
+        SizedBox(height: 42),
       ],
     );
   }
