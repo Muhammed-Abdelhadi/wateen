@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:wateen/core/themes/theme_extentions.dart';
 
 import '../../../models/on_boarding_item_model.dart';
 
@@ -15,9 +16,16 @@ class OnBoardingItemContentWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(page.title.tr()),
+        Text(
+          page.title.tr(),
+          style: context.textTheme.headlineMedium,
+        ),
         const SizedBox(height: 8),
-        Text(page.description.tr()),
+        Text(
+          page.description.tr(),
+          style: context.textTheme.bodyMedium,
+          textAlign: TextAlign.center,
+        ),
       ],
     );
   }
