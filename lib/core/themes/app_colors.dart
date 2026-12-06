@@ -10,6 +10,7 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color black;
   final Color white;
   final Color background;
+  final Color grey;
 
   // Status
   final Color success;
@@ -38,6 +39,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.black,
     required this.white,
     required this.background,
+    required this.grey,
     required this.success,
     required this.warning,
     required this.urgent,
@@ -60,6 +62,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? black,
     Color? white,
     Color? background,
+    Color? grey,
     Color? success,
     Color? warning,
     Color? urgent,
@@ -80,6 +83,7 @@ class AppColors extends ThemeExtension<AppColors> {
       black: black ?? this.black,
       white: white ?? this.white,
       background: background ?? this.background,
+      grey: grey ?? this.grey,
       success: success ?? this.success,
       warning: warning ?? this.warning,
       urgent: urgent ?? this.urgent,
@@ -106,6 +110,7 @@ class AppColors extends ThemeExtension<AppColors> {
       black: Color.lerp(black, other.black, t)!,
       white: Color.lerp(white, other.white, t)!,
       background: Color.lerp(background, other.background, t)!,
+      grey: Color.lerp(grey, other.grey, t)!,
       success: Color.lerp(success, other.success, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       urgent: Color.lerp(urgent, other.urgent, t)!,
