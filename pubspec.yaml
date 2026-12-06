@@ -73,6 +73,10 @@ flutter:
     - family: Omnes-Arabic
       fonts:
         - asset: assets/fonts/omnes-arabic.ttf
+        - asset: assets/fonts/omnes-arabic-bold.ttf
+          weight: 700
+        - asset: assets/fonts/omnes-arabic-semi-bold.ttf
+          weight: 600
 
 
 #Assets Generator
