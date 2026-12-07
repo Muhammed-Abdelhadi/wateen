@@ -1,15 +1,13 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import 'package:wateen/features/on_boarding/models/on_boarding_item_model.dart';
+import 'package:wateen/features/on_boarding/presentation/views/widgets/on_boarding_button_widget.dart';
+import 'package:wateen/features/on_boarding/presentation/views/widgets/on_boarding_page_view_widget.dart';
 
 import '../../../../../generated/assets.dart';
 import '../../../../../generated/locale_keys.g.dart';
 import 'on_boarding_dots_widget.dart';
 import 'on_boarding_item_content_widget.dart';
-import 'on_boarding_skip_header_widget.dart';
 
 class OnBoardingItemWidget extends StatefulWidget {
   const OnBoardingItemWidget({super.key, required this.pageController});
@@ -67,55 +65,26 @@ class _OnBoardingItemWidgetState extends State<OnBoardingItemWidget> {
     return Column(
       children: [
         Expanded(
-          child: PageView.builder(
-            // physics: const NeverScrollableScrollPhysics(),
-            controller: widget.pageController,
-            itemCount: pages.length,
+          child: OnBoardingPageViewWidget(
+            pageController: widget.pageController,
+            pages: pages,
             onPageChanged: (index) {
               setState(() {
                 currentPage = index;
               });
             },
-            itemBuilder: (context, index) {
-              return Column(
-                children: [
-                  OnBoardingSkipHeaderWidget(
-                    onTap: skipToLastPage,
-                  ),
-                  const SizedBox(height: 56),
-                  Expanded(
-                    child: SvgPicture.asset(
-                      pages[index].image,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                ],
-              );
-            },
+            onSkip: skipToLastPage,
           ),
         ),
         const SizedBox(height: 40),
-
         OnBoardingDots(pageController: widget.pageController),
-
         const SizedBox(height: 38),
-
         OnBoardingItemContentWidget(page: page),
-
         const SizedBox(height: 20),
-
-        ElevatedButton(
+        OnBoardingButtonWidget(
           onPressed: nextPage,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(LocaleKeys.onboarding_continue.tr()),
-              const SizedBox(width: 8),
-              const FaIcon(FontAwesomeIcons.arrowLeft),
-            ],
-          ),
         ),
-        SizedBox(height: 42),
+        const SizedBox(height: 42),
       ],
     );
   }
