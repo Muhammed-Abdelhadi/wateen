@@ -37,6 +37,8 @@ dependencies:
   flutter_svg: ^2.3.2
   easy_localization: ^3.0.8
   flutter_screenutil: ^5.9.3
+  smooth_page_indicator: ^3.0.0
+  font_awesome_flutter: ^11.0.0
 
 dev_dependencies:
   flutter_test:
@@ -71,6 +73,10 @@ flutter:
     - family: Omnes-Arabic
       fonts:
         - asset: assets/fonts/omnes-arabic.ttf
+        - asset: assets/fonts/omnes-arabic-bold.ttf
+          weight: 700
+        - asset: assets/fonts/omnes-arabic-semi-bold.ttf
+          weight: 600
 
 
 #Assets Generator

@@ -12,6 +12,7 @@ abstract class AppColorsSchemes {
     black: Color(0xFF000000),
     white: Color(0xFFFFFFFF),
     background: Color(0xFFFDFCFA),
+    grey: Color(0xFF1F3D5D),
 
     // Status
     success: Color(0xFF058707),

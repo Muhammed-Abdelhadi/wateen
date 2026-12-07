@@ -1,20 +1,35 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:wateen/generated/locale_keys.g.dart';
 
-class OnBoardingViewBodyWidget extends StatelessWidget {
+import 'package:flutter/material.dart';
+
+import 'on_boarding_item_widget.dart';
+
+class OnBoardingViewBodyWidget extends StatefulWidget {
   const OnBoardingViewBodyWidget({super.key});
 
   @override
+  State<OnBoardingViewBodyWidget> createState() =>
+      _OnBoardingViewBodyWidgetState();
+}
+
+class _OnBoardingViewBodyWidgetState
+    extends State<OnBoardingViewBodyWidget> {
+  final PageController _pageController = PageController();
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Row(
-          children: [
-            Text(LocaleKeys.onboarding_screen1_title.tr()),
-          ],
-        )
-      ],
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: OnBoardingItemWidget(
+          pageController: _pageController,
+        ),
+      ),
     );
   }
 }
