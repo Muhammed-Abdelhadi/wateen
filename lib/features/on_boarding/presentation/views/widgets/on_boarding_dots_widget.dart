@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:wateen/core/themes/theme_extentions.dart';
 
 import '../../../../../core/themes/app_colors_schemes.dart';
 
@@ -17,8 +18,8 @@ class OnBoardingDots extends StatelessWidget {
       controller: _pageController,
       count: 3,
       effect: ExpandingDotsEffect(
-        activeDotColor: AppColorsSchemes.light.primary,
-        dotColor: AppColorsSchemes.light.counters,
+        activeDotColor: context.colors.primary,
+        dotColor: context.colors.counters,
         dotHeight: 8,
         dotWidth: 8,
         expansionFactor: 3,
